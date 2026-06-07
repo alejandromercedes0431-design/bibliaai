@@ -1,0 +1,20 @@
+{
+  "name": "bibliaai",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "docker-compose up",
+    "dev:mobile": "cd apps/mobile && npx expo start",
+    "dev:auth": "npm run dev --workspace=services/auth-service",
+    "dev:bible": "npm run dev --workspace=services/bible-service",
+    "dev:ai": "npm run dev --workspace=services/ai-service",
+    "dev:user": "npm run dev --workspace=services/user-service"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
