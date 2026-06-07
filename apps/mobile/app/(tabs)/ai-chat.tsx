@@ -11,8 +11,7 @@ import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { useUserStore } from "@/store";
 
 const { width } = Dimensions.get("window");
-import Constants from "expo-constants";
-const API_BASE = "http://192.168.0.6:4000";
+const API_BASE = "https://bibliaai.onrender.com";
 
 const C = {
   bg:          "#06040A",
