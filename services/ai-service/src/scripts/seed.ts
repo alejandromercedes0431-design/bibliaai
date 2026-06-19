@@ -17,6 +17,8 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 let extractor: any = null;
 
 async function seedDatabase() {
+  console.log("DATABASE_URL is", process.env.DATABASE_URL ? "SET" : "NOT SET");
+
   console.log("Loading Bible JSON...");
   const rawData = fs.readFileSync(BIBLE_JSON_PATH, "utf-8").replace(/^\uFEFF/, "");
   const bibleData = JSON.parse(rawData);
@@ -113,4 +115,5 @@ async function flushBatch(
 seedDatabase().catch(err => {
   console.error("Seed failed:", err);
   pool.end();
+  process.exit(1);
 });
